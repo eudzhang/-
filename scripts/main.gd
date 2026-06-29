@@ -43,15 +43,16 @@ func show_main_menu() -> void:
 
 	var start_button := Button.new()
 	start_button.text = "开始原型关卡"
-	start_button.custom_minimum_size = Vector2(280, 72)
+	start_button.custom_minimum_size = Vector2(320, 86)
 	start_button.anchor_left = 0.5
 	start_button.anchor_right = 0.5
 	start_button.anchor_top = 0.55
 	start_button.anchor_bottom = 0.55
-	start_button.offset_left = -140
-	start_button.offset_right = 140
-	start_button.offset_top = -36
-	start_button.offset_bottom = 36
+	start_button.offset_left = -160
+	start_button.offset_right = 160
+	start_button.offset_top = -43
+	start_button.offset_bottom = 43
+	start_button.add_theme_font_size_override("font_size", 26)
 	start_button.pressed.connect(start_game)
 	menu.add_child(start_button)
 

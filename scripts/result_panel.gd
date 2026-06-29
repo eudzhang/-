@@ -18,10 +18,10 @@ func setup(win: bool, reason: String, score: int, combo: int) -> void:
 	panel.anchor_right = 0.5
 	panel.anchor_top = 0.5
 	panel.anchor_bottom = 0.5
-	panel.offset_left = -220
-	panel.offset_right = 220
-	panel.offset_top = -150
-	panel.offset_bottom = 150
+	panel.offset_left = -270
+	panel.offset_right = 270
+	panel.offset_top = -175
+	panel.offset_bottom = 175
 	root.add_child(panel)
 
 	var box := VBoxContainer.new()
@@ -43,13 +43,14 @@ func setup(win: bool, reason: String, score: int, combo: int) -> void:
 
 	var restart := Button.new()
 	restart.text = "再来一局"
-	restart.custom_minimum_size = Vector2(220, 52)
+	restart.custom_minimum_size = Vector2(260, 62)
+	restart.add_theme_font_size_override("font_size", 23)
 	restart.pressed.connect(func(): restart_pressed.emit())
 	box.add_child(restart)
 
 	var menu := Button.new()
 	menu.text = "返回主界面"
-	menu.custom_minimum_size = Vector2(220, 52)
+	menu.custom_minimum_size = Vector2(260, 62)
+	menu.add_theme_font_size_override("font_size", 23)
 	menu.pressed.connect(func(): menu_pressed.emit())
 	box.add_child(menu)
-

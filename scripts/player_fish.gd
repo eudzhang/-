@@ -54,11 +54,13 @@ func add_growth(amount: float) -> void:
 	size_stage = clampi(new_stage, 1, 5)
 	_update_size()
 
-func take_damage() -> void:
+func take_damage() -> bool:
 	if invincible_time > 0.0:
-		return
+		return false
 	health -= 1
-	invincible_time = 1.2
+	invincible_time = 1.45
+	velocity *= -0.35
+	return true
 
 func can_eat(fish_size: int) -> bool:
 	return size_stage >= fish_size

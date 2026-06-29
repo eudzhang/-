@@ -28,6 +28,7 @@ func _ready() -> void:
 	_create_player()
 	_create_spawner()
 	_create_hud()
+	hud.show_message("吃掉小鱼，长到阶段 5", "避开红色大鱼，金色鱼奖励更多")
 
 func _process(delta: float) -> void:
 	if game_over:
@@ -44,7 +45,7 @@ func _process(delta: float) -> void:
 	if hud.consume_dash_request() or Input.is_action_just_pressed("dash"):
 		player.request_dash()
 
-	hud.set_stats(score, player.growth, TARGET_GROWTH, player.size_stage, remaining, combo)
+	hud.set_stats(score, player.growth, TARGET_GROWTH, player.size_stage, remaining, combo, player.health)
 
 	if remaining <= 0.0:
 		_finish(false, "时间耗尽")
@@ -54,13 +55,18 @@ func _process(delta: float) -> void:
 func add_score(amount: int, growth_amount: float) -> void:
 	score += amount
 	combo += 1
+	var old_stage: int = player.size_stage
 	player.add_growth(growth_amount)
 	hud.show_float_text("+" + str(amount), player.global_position)
+	if player.size_stage > old_stage:
+		hud.show_message("阶段 " + str(player.size_stage), "现在可以吃掉更多鱼")
 
 func damage_player() -> void:
+	if not player.take_damage():
+		return
 	combo = 0
-	player.take_damage()
 	hud.shake()
+	hud.show_message("小心大鱼", "还剩 " + str(player.health) + " 次机会")
 	if player.health <= 0:
 		_finish(false, "被大鱼撞晕了")
 
@@ -93,10 +99,8 @@ func _create_spawner() -> void:
 	spawner.player_hurt.connect(damage_player)
 	add_child(spawner)
 
-	for i in 12:
+	for i in 16:
 		spawner.spawn_fish(FishEnemy.KIND_SMALL)
-	for i in 3:
-		spawner.spawn_fish(FishEnemy.KIND_DANGER)
 	spawner.spawn_fish(FishEnemy.KIND_GOLD)
 
 func _create_hud() -> void:

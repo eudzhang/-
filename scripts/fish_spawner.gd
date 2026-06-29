@@ -9,14 +9,18 @@ var world_rect := Rect2(Vector2.ZERO, Vector2(1280, 720))
 var player
 var spawn_timer := 0.0
 var gold_timer := 0.0
+var elapsed := 0.0
+var max_fish_count := 30
 
 func _process(delta: float) -> void:
+	elapsed += delta
 	spawn_timer -= delta
 	gold_timer -= delta
 	if spawn_timer <= 0.0:
-		spawn_timer = randf_range(0.45, 0.9)
-		var danger_chance: float = clampf(0.16 + float(player.size_stage) * 0.035, 0.16, 0.34)
-		spawn_fish(FishEnemy.KIND_DANGER if randf() < danger_chance else FishEnemy.KIND_SMALL)
+		spawn_timer = randf_range(0.55, 0.95)
+		if _fish_count() < max_fish_count:
+			var danger_chance: float = 0.0 if elapsed < 8.0 else clampf(0.10 + float(player.size_stage) * 0.03 + elapsed * 0.001, 0.10, 0.28)
+			spawn_fish(FishEnemy.KIND_DANGER if randf() < danger_chance else FishEnemy.KIND_SMALL)
 	if gold_timer <= 0.0:
 		gold_timer = randf_range(9.0, 14.0)
 		spawn_fish(FishEnemy.KIND_GOLD)
@@ -44,7 +48,14 @@ func _resolve_contact(fish: Area2D) -> void:
 	if player.can_eat(fish.fish_size):
 		fish_eaten.emit(fish.score_value, fish.growth_value)
 		fish.queue_free()
-	else:
+	elif player.invincible_time <= 0.0:
 		player_hurt.emit()
 		var push: Vector2 = (player.global_position - fish.global_position).normalized()
 		player.global_position += push * 36.0
+
+func _fish_count() -> int:
+	var count := 0
+	for child in get_children():
+		if child is Area2D:
+			count += 1
+	return count
