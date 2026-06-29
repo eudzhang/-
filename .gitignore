@@ -1,0 +1,13 @@
+# Godot local editor cache
+.godot/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Keep exported web build committed for Render static deploy.
+!web_export/
+!web_export/**
+

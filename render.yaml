@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: big-fish-small-fish
+    runtime: static
+    buildCommand: echo "Using committed Godot Web export"
+    staticPublishPath: web_export
+    autoDeployTrigger: commit
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+
